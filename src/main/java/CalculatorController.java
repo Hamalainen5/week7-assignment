@@ -1,4 +1,3 @@
-
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -17,11 +16,33 @@ public class CalculatorController {
 
             double sum = num1 + num2;
             double product = num1 * num2;
+            double subtract = num1 - num2;
 
-            resultLabel.setText("Sum: " + sum + ", Product: " + product);
+            Double division = null;
+
+            if (num2 != 0) {
+                division = num1 / num2;
+            }
+
+            // Show result
+            if (division != null) {
+                resultLabel.setText(
+                        "Sum: " + sum +
+                                ", Product: " + product +
+                                ", Subtract: " + subtract +
+                                ", Division: " + division
+                );
+            } else {
+                resultLabel.setText(
+                        "Sum: " + sum +
+                                ", Product: " + product +
+                                ", Subtract: " + subtract +
+                                ", Division: Cannot divide by zero!"
+                );
+            }
 
             // Save to DB
-            ResultService.saveResult(num1, num2, sum, product);
+            ResultService.saveResult(num1, num2, sum, product, subtract, division);
 
         } catch (NumberFormatException e) {
             resultLabel.setText("Please enter valid numbers!");
